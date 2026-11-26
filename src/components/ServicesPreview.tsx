@@ -55,15 +55,15 @@ const services: Service[] = [
     number: "04",
     title: "Business Setup & Launch",
     shortDescription:
-      "Move from concept to opening with guidance on planning, equipment, staffing, suppliers and launch readiness.",
+      "Plan your premises, interior layout, workstations, equipment and staffing, with practical support through launch.",
     href: "/services#business-setup",
     icon: Store,
   },
   {
     number: "05",
-    title: "Digital Growth",
+    title: "Website Design & Digital Growth",
     shortDescription:
-      "Improve visibility, customer acquisition and online convenience through focused digital support.",
+      "Build a mobile-friendly website, make booking easier and improve visibility through Google Business Profile and social media.",
     href: "/services#digital-growth",
     icon: Megaphone,
   },

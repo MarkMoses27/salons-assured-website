@@ -504,9 +504,7 @@ export default function InsightsEventsClient({
                 </h3>
 
                 <p className="mt-6 max-w-[500px] text-[13px] leading-7 text-white/48">
-                  Elevate. Grow. Lead. Join beauty business owners and
-                  industry professionals for two days of learning,
-                  connections and practical business conversations.
+                  Elevate 2026 brought the beauty business community together. Explore the convention recap and contact the team for attendee support.
                 </p>
 
                 <div className="mt-8 border-y border-white/[0.13]">
@@ -536,12 +534,12 @@ export default function InsightsEventsClient({
                     />
 
                     <span className="text-[8px] font-extrabold uppercase tracking-[0.2em] text-white/40">
-                      Registration is open
+                      Event concluded · 17–18 November 2026
                     </span>
                   </div>
 
                   <span className="inline-flex items-center gap-3 text-[9px] font-extrabold uppercase tracking-[0.18em]">
-                    Explore the convention
+                    View Event Highlights
 
                     <ArrowRight className="h-4 w-4 text-[#d9a3af] transition-transform duration-300 group-hover:translate-x-1.5" />
                   </span>

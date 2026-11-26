@@ -73,7 +73,7 @@ const servicePillars = [
       "We guide new salon, spa, barbershop and beauty business owners with planning, positioning, setup structure, staffing, service menu organisation and launch readiness.",
     icon: Rocket,
     items: [
-      "Business setup guidance",
+      "Location sourcing and business setup guidance",
       "Service menu and pricing structure",
       "Staffing and operations planning",
       "Launch preparation and client experience planning",
@@ -90,13 +90,27 @@ const servicePillars = [
     items: [
       "Google Business Profile guidance",
       "Social media content direction",
-      "Website and online visibility support",
+      "Website design and development with booking or enquiry options",
       "Review, reputation and client follow-up strategy",
     ],
   },
   {
-    id: "management-consultancy",
+    id: "interior-design",
     number: "06",
+    title: "Salon, Spa & Barbershop Interior Design",
+    subtitle: "Plan a space that works for your clients and team.",
+    description: "Plan new premises or redesign an existing space with layouts tailored to the services you offer.",
+    icon: Rocket,
+    items: [
+      "Workstations, barber stations and wash area layouts",
+      "Treatment rooms, reception and waiting areas",
+      "Furniture layout, lighting and finishes",
+      "Space planning for new businesses and renovations",
+    ],
+  },
+  {
+    id: "management-consultancy",
+    number: "07",
     title: "Management Consultancy & Business Growth",
     subtitle: "Support for owners, managers and investors.",
     description:

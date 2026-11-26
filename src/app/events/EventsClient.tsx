@@ -491,7 +491,7 @@ export default function EventsClient() {
           >
             <div>
               <SectionLabel>
-                Next Salons Assured Experience
+                Past Salons Assured Experience
               </SectionLabel>
 
               <h2 className="mt-7 max-w-5xl font-serif text-[48px] font-black leading-[0.91] tracking-[-0.065em] text-[#071b33] sm:text-[75px] lg:text-[94px]">
@@ -513,7 +513,7 @@ export default function EventsClient() {
               className="border-b border-[#d8d0c9] py-10 lg:border-b-0 lg:border-r lg:pr-9"
             >
               <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#b87586]">
-                Next Edition
+                2026 Edition
               </p>
 
               <p className="mt-7 font-serif text-[68px] font-black leading-[0.75] tracking-[-0.09em] text-[#071b33] sm:text-[86px]">
@@ -527,7 +527,7 @@ export default function EventsClient() {
               <div className="mt-9 space-y-4 border-t border-[#d8d0c9] pt-6 text-[12px] font-bold text-slate-600">
                 <p className="flex items-center gap-3">
                   <CalendarDays className="h-4 w-4 text-[#b87586]" />
-                  Registration is open
+                  Event concluded · 17–18 November 2026
                 </p>
 
                 <p className="flex items-center gap-3">
@@ -616,7 +616,7 @@ export default function EventsClient() {
                 href="/ebbc2026"
                 className="group mt-9 inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#071b33] px-7 text-sm font-extrabold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#b87586]"
               >
-                Explore the Convention
+                View Event Highlights
 
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>

@@ -89,6 +89,12 @@ export async function POST(
         CreateOrderBody;
 
     const staffBooking = body.staffBooking === true;
+    if (!staffBooking) {
+      return NextResponse.json(
+        { ok: false, message: "Elevate 2026 registration is closed. Contact SAK for existing booking or payment enquiries." },
+        { status: 410 },
+      );
+    }
     if (staffBooking) {
       const { GET: verifyStaffSession } = await import("../scanner/session/route");
       const session = await verifyStaffSession(request);
