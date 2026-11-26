@@ -253,7 +253,7 @@ export default function ServicesPage() {
               </p>
 
               <h2 className="mt-5 font-serif text-[40px] font-black leading-[1.05] tracking-[-0.04em] text-[#071b33] sm:text-[56px]">
-                Six focused ways we support growth.
+                Practical ways we support your business.
               </h2>
 
               <p className="mt-6 text-[16px] leading-8 text-slate-700">
