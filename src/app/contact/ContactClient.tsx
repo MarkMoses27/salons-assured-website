@@ -17,6 +17,16 @@ const services = [
 const field = "w-full min-h-[48px] rounded-lg border border-[#071b33]/20 bg-white px-3.5 py-3 text-base text-[#071b33] outline-none focus:border-[#a45c70] focus:ring-2 focus:ring-[#d9a3af]/40";
 const optionClass = "group flex min-h-[58px] w-full items-center gap-2.5 rounded-xl border border-[#071b33]/15 bg-white px-3 py-3 text-left text-[14px] leading-snug font-semibold text-[#071b33] hover:border-[#a45c70] hover:bg-[#fbf4f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45c70] sm:text-base";
 
+function normalizedPhone(value: string): string | null {
+ const compact=value.trim().replace(/[\s()-]/g,"");
+ if (/^0[1-9]\d{8}$/.test(compact)) return "+254"+compact.slice(1);
+ if (/^254[1-9]\d{8}$/.test(compact)) return "+"+compact;
+ if (/^\+254[1-9]\d{8}$/.test(compact)) return compact;
+ if (/^\+254/.test(compact)) return null;
+ if (/^\+[1-9]\d{6,14}$/.test(compact)) return compact;
+ return null;
+}
+
 export default function ContactClient() {
  const [step,setStep]=useState(0);
  const [service,setService]=useState("");
@@ -26,6 +36,7 @@ export default function ContactClient() {
  const [business,setBusiness]=useState("");
  const [message,setMessage]=useState("");
  const [prepared,setPrepared]=useState(false);
+ const [error,setError]=useState("");
  const heading=useRef<HTMLHeadingElement>(null);
  const moved=useRef(false);
  const selected=services.find(s=>s.label===service);
@@ -38,7 +49,11 @@ export default function ContactClient() {
  function move(next:number){moved.current=true;setStep(next);}
  function submit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
-  const text=["Hello Salons Assured Kenya,","I would like to make a business enquiry.","","Name: "+name.trim(),"Phone: "+phone.trim(),"Service: "+service,"Requirement: "+detail,business.trim()?"Business: "+business.trim():"",message.trim()?"Additional details: "+message.trim():""].filter(Boolean).join("\n");
+  const validPhone=normalizedPhone(phone);
+  if(!name.trim()){setError("Please enter your full name.");return;}
+  if(!validPhone){setError("Enter a valid Kenyan number or an international number with its country code.");return;}
+  setError("");
+  const text=["Hello Salons Assured Kenya,","I would like to make a business enquiry.","","Name: "+name.trim(),"Phone: "+validPhone,"Service: "+service,"Requirement: "+detail,business.trim()?"Business: "+business.trim():"",message.trim()?"Additional details: "+message.trim():""].filter(Boolean).join("\n");
   const url="https://wa.me/254715500268?text="+encodeURIComponent(text);
   setPrepared(true);
   window.location.assign(url);
@@ -61,9 +76,10 @@ export default function ContactClient() {
      {step===1 && <div className="grid gap-2">{selected?.options.map(o=><button type="button" key={o} className={optionClass} onClick={()=>{setDetail(o);move(2);}}><span className="flex-1">{o}</span><ChevronRight size={17} className="text-[#925366]"/></button>)}</div>}
      {step===2 && <form onSubmit={submit} className="space-y-3">
       <div className="rounded-lg bg-[#f8f5f3] px-3 py-2.5 text-sm"><span className="font-semibold">{selected?.title}</span><span className="block text-[#071b33]/70">{detail}</span></div>
-      <label className="block text-sm font-semibold">Full name <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} value={name} onChange={e=>setName(e.target.value)} required autoComplete="name" maxLength={100} placeholder="Your name"/></label>
-      <label className="block text-sm font-semibold">Phone / WhatsApp <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} required pattern="[+]?[0-9][0-9 ]{5,22}[0-9]" maxLength={25} placeholder="e.g. 0712 345 678"/></label>
+      <label className="block text-sm font-semibold">Full name <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} value={name} onChange={e=>{setName(e.target.value);setError("");}} required autoComplete="name" maxLength={100} placeholder="Your name"/></label>
+      <label className="block text-sm font-semibold">Phone / WhatsApp <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e=>{setPhone(e.target.value);setError("");}} required aria-describedby={error?"enquiry-error":undefined} maxLength={25} placeholder="e.g. 0712 345 678"/></label>
       <details className="border-t border-[#071b33]/10 pt-2"><summary className="min-h-[44px] cursor-pointer py-3 text-sm font-semibold">Add business details (optional)</summary><div className="space-y-3 pb-2"><label className="block text-sm font-semibold">Business name or location<input className={field+" mt-1.5"} value={business} onChange={e=>setBusiness(e.target.value)} maxLength={150} autoComplete="organization"/></label><label className="block text-sm font-semibold">Anything else?<textarea className={field+" mt-1.5 min-h-[88px]"} rows={3} value={message} onChange={e=>setMessage(e.target.value)} maxLength={1000}/></label></div></details>
+      {error&&<p id="enquiry-error" role="alert" className="rounded-lg bg-[#fbf4f6] px-3 py-2 text-sm font-semibold text-[#8d3248]">{error}</p>}
       <button className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#071b33] px-4 text-sm font-bold text-white hover:bg-[#193550] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45c70]" type="submit"><MessageCircle size={19}/> Continue to WhatsApp <ArrowRight size={18}/></button>
       <p className="text-xs leading-relaxed text-[#071b33]/70">Review and send your message in WhatsApp. Nothing is submitted until you send it there.</p>
       {prepared&&<p role="status" className="text-sm font-semibold">Your message is prepared. Please send it in WhatsApp to complete your enquiry.</p>}
@@ -73,7 +89,7 @@ export default function ContactClient() {
     </div>
     <aside aria-label="Direct contact details" className="min-w-0 rounded-xl border border-[#071b33]/10 bg-white/60 p-4 lg:col-start-1 lg:row-start-2 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:bg-transparent lg:px-0 lg:pt-5">
      <p className="text-sm font-bold">Prefer to speak directly?</p>
-     <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+     <div className="mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap">
       <a href="https://wa.me/254715500268" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#071b33] px-4 text-sm font-bold text-white"><MessageCircle size={17}/> WhatsApp</a>
       <a href="tel:+254715500268" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#071b33]/20 px-4 text-sm font-bold"><Phone size={17}/> Call us</a>
      </div>
