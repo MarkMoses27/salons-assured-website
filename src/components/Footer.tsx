@@ -188,7 +188,7 @@ export default function Footer() {
 
       <div className="relative">
         {/* FINAL BUSINESS STATEMENT */}
-        <section className="border-b border-white/15">
+        <section id="sak-footer-promo" className="border-b border-white/15">
           <div className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
             <div className="grid gap-10 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-20">
               <div>
