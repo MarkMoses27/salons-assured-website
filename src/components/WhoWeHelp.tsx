@@ -34,9 +34,9 @@ const pathways: Pathway[] = [
       "Strengthen your team, operations, customer experience and profitability with practical beauty-business support.",
     href: "/business-owners",
     linkLabel: "Explore owner support",
-    image: "/ebbc2026/convention-group.webp",
+    image: "/ebbc2026/business-owners-portrait.webp",
     imageAlt:
-      "Four Elevate 2026 participants in front of the Salons Assured backdrop",
+      "Three Elevate 2026 participants in front of the Salons Assured backdrop",
     imagePosition: "center center",
   },
   {
