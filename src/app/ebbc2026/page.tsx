@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -35,7 +36,14 @@ export default function ElevateRecapPage() {
             </article>
           ))}
         </div>
-        <p className="mt-7 leading-7 text-slate-600">For published event photos, videos and speaker updates, visit SAK’s official social pages.</p>
+        <figure className="mt-12 overflow-hidden rounded-2xl bg-[#071b33] text-white md:grid md:grid-cols-[3fr_2fr]">
+          <Image unoptimized width={1024} height={682} src="https://images.pixieset.com/465051821/d53220456b6033d60c39b3939858eb4e-xlarge.png" alt="Four convention participants at the Salons Assured photo backdrop" className="h-auto w-full" />
+          <figcaption className="self-center p-7 sm:p-10">
+            <h2 className="font-serif text-4xl">Elevate 2026 in pictures</h2>
+            <p className="mt-4 text-white/80">Photography by Gimel Communication</p>
+            <a href="https://gimelcommunication68.pixieset.com/elevatebeautybusinessconvention2026/" className="mt-6 inline-flex rounded-full bg-[#e4afbc] px-6 py-3 font-bold text-[#071b33]">View the full photo gallery</a>
+          </figcaption>
+        </figure>
         <div className="mt-4 flex flex-wrap gap-6 font-bold underline underline-offset-4">
           <a href="https://www.instagram.com/salonsassured/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.facebook.com/salonsassuredkenya/" target="_blank" rel="noopener noreferrer">Facebook</a>
