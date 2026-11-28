@@ -37,7 +37,7 @@ export default function ElevateRecapPage() {
           ))}
         </div>
         <figure className="mt-12 overflow-hidden rounded-2xl bg-[#071b33] text-white md:grid md:grid-cols-[3fr_2fr]">
-          <Image unoptimized width={1024} height={682} src="https://images.pixieset.com/465051821/d53220456b6033d60c39b3939858eb4e-xlarge.png" alt="Four convention participants at the Salons Assured photo backdrop" className="h-auto w-full" />
+          <Image width={1200} height={800} sizes="(min-width: 1152px) 660px, (min-width: 768px) 60vw, 100vw" src="/ebbc2026/convention-group.webp" alt="Four convention participants at the Salons Assured photo backdrop" className="h-auto w-full" />
           <figcaption className="self-center p-7 sm:p-10">
             <h2 className="font-serif text-4xl">Elevate 2026 in pictures</h2>
             <p className="mt-4 text-white/80">Photography by Gimel Communication</p>
