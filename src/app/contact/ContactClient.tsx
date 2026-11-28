@@ -1,757 +1,104 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, Phone, MapPin, Mail, Users, GraduationCap, ClipboardList, Store, TrendingUp, Briefcase, Search, Handshake, HelpCircle } from "lucide-react";
 
-import {
-  useState,
-  useEffect,
-  type ChangeEvent,
-  type FormEvent,
-  type ReactNode,
-} from "react";
-
-import {
-  motion,
-  useReducedMotion,
-} from "motion/react";
-
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  Clock,
-  Lock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Send,
-} from "lucide-react";
-
-type ContactFormData = {
-  name: string;
-  businessName: string;
-  email: string;
-  phone: string;
-  clientType: string;
-  service: string;
-  location: string;
-  preferredContact: string;
-  message: string;
-};
-
-const premiumEase = [
-  0.22,
-  1,
-  0.36,
-  1,
-] as const;
-
-const initialFormData: ContactFormData = {
-  name: "",
-  businessName: "",
-  email: "",
-  phone: "",
-  clientType: "Beauty business owner",
-  service: "",
-  location: "",
-  preferredContact:
-    "WhatsApp",
-  message: "",
-};
-
-const contactMethods = [
-  {
-    label:
-      "Call",
-    value:
-      "0715 500 268",
-    secondary:
-      "0706 551 028",
-    href:
-      "tel:+254715500268",
-    icon:
-      Phone,
-  },
-  {
-    label:
-      "WhatsApp",
-    value:
-      "0715 500 268",
-    secondary:
-      "Send us a direct message",
-    href:
-      "https://wa.me/254715500268",
-    icon:
-      MessageCircle,
-    external: true,
-  },
-  {
-    label:
-      "Email",
-    value:
-      "salonsassuredkenya@gmail.com",
-    secondary:
-      "Business and partnership enquiries",
-    href:
-      "mailto:salonsassuredkenya@gmail.com",
-    icon:
-      Mail,
-  },
+const services = [
+ {label:"Recruitment and staffing", title:"Find qualified staff", icon:Users, options:["Hair stylists","Nail technicians","Barbers","Spa therapists","Managers or receptionists","Multiple positions","Other roles"]},
+ {label:"Business assessment or audit", title:"Assess my business", icon:Search, options:["Profitability and sales","Operations and service quality","Staff performance","Full business assessment","Not sure yet"]},
+ {label:"Beauty business setup and launch", title:"Start or expand a salon", icon:Store, options:["New salon or spa","Barbershop","Nail or beauty studio","Expansion","Investment planning"]},
+ {label:"Business systems and documentation", title:"Business systems", icon:ClipboardList, options:["HR policies and contracts","SOPs and checklists","Stock and cash controls","Complete business systems"]},
+ {label:"Training and staff development", title:"Train my team", icon:GraduationCap, options:["Customer service","Sales and upselling","Leadership and management","Technical or product training"]},
+ {label:"Digital growth and visibility", title:"Branding & marketing", icon:TrendingUp, options:["Website and online presence","Brand identity","Social media","Digital advertising"]},
+ {label:"Management consulting", title:"Management support", icon:Briefcase, options:["Business strategy","Operational management","Financial planning","Ongoing support"]},
+ {label:"Partnership or event", title:"Events and partnerships", icon:Handshake, options:["Event enquiry","Training partnership","Product or brand partnership","Other partnership"]},
+ {label:"Other", title:"Other enquiries", icon:HelpCircle, options:["General consultation","Other enquiry"]}
 ];
+const field = "w-full min-h-[48px] rounded-lg border border-[#071b33]/20 bg-white px-3.5 py-3 text-base text-[#071b33] outline-none focus:border-[#a45c70] focus:ring-2 focus:ring-[#d9a3af]/40";
+const optionClass = "group flex min-h-[58px] w-full items-center gap-2.5 rounded-xl border border-[#071b33]/15 bg-white px-3 py-3 text-left text-[14px] leading-snug font-semibold text-[#071b33] hover:border-[#a45c70] hover:bg-[#fbf4f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45c70] sm:text-base";
 
-const processSteps = [
-  {
-    number: "01",
-    title:
-      "Share the challenge",
-    description:
-      "Tell us about your business and the support you are looking for.",
-  },
-  {
-    number: "02",
-    title:
-      "We review it",
-    description:
-      "Our team identifies the most suitable service and next step.",
-  },
-  {
-    number: "03",
-    title:
-      "We connect",
-    description:
-      "We respond through your preferred communication channel.",
-  },
-];
-
-const fieldClass = [
-  "h-[58px] w-full",
-  "border border-[#071b33]/15",
-  "bg-[#fbf9f8] px-4",
-  "text-[13px] text-[#071b33]",
-  "outline-none transition-all",
-  "placeholder:text-[#071b33]/35",
-  "focus:border-[#b87586]",
-  "focus:bg-white",
-  "focus:ring-4",
-  "focus:ring-[#d9a3af]/20",
-].join(" ");
-
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children:
-    ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const shouldReduceMotion =
-    useReducedMotion();
-
-  return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y:
-          shouldReduceMotion
-            ? 0
-            : 28,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.14,
-      }}
-      transition={{
-        duration:
-          shouldReduceMotion
-            ? 0
-            : 0.75,
-
-        delay:
-          shouldReduceMotion
-            ? 0
-            : delay,
-
-        ease:
-          premiumEase,
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function SectionLabel({
-  children,
-  light = false,
-}: {
-  children:
-    ReactNode;
-  light?: boolean;
-}) {
-  return (
-    <div className="flex items-center gap-4">
-      <span
-        className={[
-          "h-px w-10",
-          light
-            ? "bg-[#d9a3af]"
-            : "bg-[#b87586]",
-        ].join(" ")}
-      />
-
-      <p
-        className={[
-          "text-[9px] font-extrabold",
-          "uppercase tracking-[0.31em]",
-          light
-            ? "text-[#d9a3af]"
-            : "text-[#b87586]",
-        ].join(" ")}
-      >
-        {children}
-      </p>
-    </div>
-  );
-}
-
-function FieldLabel({
-  children,
-  htmlFor,
-  required = false,
-}: {
-  children:
-    ReactNode;
-  htmlFor: string;
-  required?: boolean;
-}) {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="mb-2 block text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#071b33]/60"
-    >
-      {children}
-
-      {required && (
-        <span className="ml-1 text-[#b87586]">
-          *
-        </span>
-      )}
-    </label>
-  );
+function normalizedPhone(value: string): string | null {
+ const compact=value.trim().replace(/[\s()-]/g,"");
+ if (/^0[1-9]\d{8}$/.test(compact)) return "+254"+compact.slice(1);
+ if (/^254[1-9]\d{8}$/.test(compact)) return "+"+compact;
+ if (/^\+254[1-9]\d{8}$/.test(compact)) return compact;
+ if (/^\+254/.test(compact)) return null;
+ if (/^\+[1-9]\d{6,14}$/.test(compact)) return compact;
+ return null;
 }
 
 export default function ContactClient() {
-  const shouldReduceMotion =
-    useReducedMotion();
-
-  const [
-    formData,
-    setFormData,
-  ] =
-    useState<ContactFormData>(
-      initialFormData,
-    );
-
-  const [
-    submitted,
-    setSubmitted,
-  ] =
-    useState(false);
-
-  const handleChange = (
-    event:
-      ChangeEvent<
-        | HTMLInputElement
-        | HTMLTextAreaElement
-        | HTMLSelectElement
-      >,
-  ) => {
-    const {
-      name,
-      value,
-    } =
-      event.target;
-
-    setFormData(
-      (current) => ({
-        ...current,
-        [name]:
-          value,
-      }),
-    );
-
-    if (submitted) {
-      setSubmitted(false);
-    }
-  };
-
-  useEffect(() => {
-    const requestedService = new URLSearchParams(window.location.search).get("service");
-    const allowedServices = ["Business assessment or audit", "Beauty business setup and launch", "Recruitment and staffing"];
-    if (requestedService && allowedServices.includes(requestedService)) {
-      setFormData((current) => ({ ...current, service: requestedService }));
-    }
-  }, []);
-
-  const handleSubmit = (
-    event:
-      FormEvent<HTMLFormElement>,
-  ) => {
-    event.preventDefault();
-
-    const messageLines = [
-      "Hello Salons Assured Kenya,",
-      "",
-      "I would like to make a business enquiry.",
-      "",
-      `Name: ${formData.name}`,
-      `Business/Brand: ${
-        formData.businessName ||
-        "Not provided"
-      }`,
-      `Phone: ${formData.phone}`,
-      `Email: ${
-        formData.email ||
-        "Not provided"
-      }`,
-      `Client category: ${formData.clientType}`,
-      `Support required: ${formData.service}`,
-      `Location: ${
-        formData.location ||
-        "Not provided"
-      }`,
-      `Preferred response: ${formData.preferredContact}`,
-      "",
-      "Enquiry:",
-      formData.message,
-    ];
-
-    const whatsappUrl =
-      `https://wa.me/254715500268?text=${
-        encodeURIComponent(
-          messageLines.join(
-            "\n",
-          ),
-        )
-      }`;
-
-    setSubmitted(true);
-
-    const whatsappWindow =
-      window.open(
-        whatsappUrl,
-        "_blank",
-        "noopener,noreferrer",
-      );
-
-    if (!whatsappWindow) {
-      window.location.href =
-        whatsappUrl;
-    }
-  };
-
-  return (
-    <main
-      id="top"
-      className="overflow-hidden bg-white text-[#071b33]"
-    >
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#071b33] text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/contact-hero.png"
-            alt="Professional beauty business consultation environment"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-
-          <div className="absolute inset-0 bg-[#071b33]/68" />
-
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,27,51,0.99)_0%,rgba(7,27,51,0.92)_45%,rgba(7,27,51,0.35)_100%)]" />
-
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_22%,rgba(217,163,175,0.28),transparent_30%)]" />
-        </div>
-
-        <div className="relative mx-auto flex min-h-[760px] max-w-[1380px] items-center px-5 pb-20 pt-36 sm:px-8 lg:px-10">
-          <motion.div
-            initial={{
-              opacity: 0,
-              y:
-                shouldReduceMotion
-                  ? 0
-                  : 35,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration:
-                shouldReduceMotion
-                  ? 0
-                  : 0.9,
-
-              ease:
-                premiumEase,
-            }}
-            className="max-w-[850px]"
-          >
-            <SectionLabel light>
-              Contact Salons Assured
-            </SectionLabel>
-
-            <h1 className="mt-8 [font-family:var(--font-display)] text-[58px] font-semibold leading-[0.87] tracking-[-0.067em] sm:text-[82px] lg:text-[104px]">
-              Let&apos;s talk about what your business
-              <span className="ml-3 font-medium italic text-[#d9a3af]">
-                needs next.
-              </span>
-            </h1>
-
-            <p className="mt-8 max-w-[670px] text-[16px] leading-8 text-white/72 sm:text-[18px]">
-              Tell us about your staffing, systems, training,
-              setup, management or growth challenge. We will help
-              identify the right next step.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <a
-                href="#enquiry"
-                className="group inline-flex h-14 items-center justify-center gap-4 rounded-full bg-[#d9a3af] px-7 text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#071b33] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-              >
-                Start your enquiry
-
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-
-              <a
-                href="https://wa.me/254715500268"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 text-[10px] font-bold text-white/75 transition-colors hover:text-[#d9a3af]"
-              >
-                <MessageCircle className="h-4 w-4" />
-
-                Or message us directly
-
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" />
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ENQUIRY */}
-      <section
-        id="enquiry"
-        className="relative scroll-mt-24 overflow-hidden bg-[#f8f5f3] py-20 sm:py-24 lg:py-28"
-      >
-        <div className="pointer-events-none absolute -left-72 -top-72 h-[650px] w-[650px] rounded-full border border-[#b87586]/10" />
-
-        <div className="relative mx-auto grid max-w-[1380px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:px-10">
-          {/* CONTACT INFORMATION */}
-          <Reveal className="lg:sticky lg:top-32 lg:self-start">
-            <SectionLabel>
-              Speak With Our Team
-            </SectionLabel>
-
-            <h2 className="mt-7 [font-family:var(--font-display)] text-[48px] font-semibold leading-[0.92] tracking-[-0.054em] sm:text-[65px]">
-              Start with the
-              <span className="ml-3 font-medium italic text-[#b87586]">
-                real challenge.
-              </span>
-            </h2>
-
-            <p className="mt-7 max-w-[520px] text-[14px] leading-8 text-[#071b33]/62">
-              Share the situation clearly and our team will guide
-              you toward the most appropriate service or
-              consultation.
-            </p>
-
-            <div className="mt-9 border-y border-[#071b33]/10 bg-white">
-              {contactMethods.map(
-                (method) => {
-                  const Icon =
-                    method.icon;
-
-                  return (
-                    <a
-                      key={method.label}
-                      href={method.href}
-                      target={
-                        method.external
-                          ? "_blank"
-                          : undefined
-                      }
-                      rel={
-                        method.external
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      className="group grid grid-cols-[48px_1fr_34px] items-center gap-4 border-b border-[#071b33]/10 px-5 py-6 last:border-b-0 transition-colors hover:bg-[#fbf4f6]"
-                    >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#071b33]/10 text-[#b87586] transition-all duration-300 group-hover:border-[#b87586] group-hover:bg-[#b87586] group-hover:text-white">
-                        <Icon
-                          className="h-5 w-5"
-                          strokeWidth={1.7}
-                        />
-                      </span>
-
-                      <div>
-                        <p className="text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#b87586]">
-                          {method.label}
-                        </p>
-
-                        <p className="mt-2 break-words [font-family:var(--font-display)] text-[25px] font-semibold leading-none tracking-[-0.035em]">
-                          {method.value}
-                        </p>
-
-                        <p className="mt-2 text-[10px] leading-5 text-[#071b33]/48">
-                          {method.secondary}
-                        </p>
-                      </div>
-
-                      <ArrowUpRight className="h-4 w-4 text-[#b87586] transition-transform duration-300 group-hover:rotate-45" />
-                    </a>
-                  );
-                },
-              )}
-            </div>
-
-            <div className="mt-8">
-              <p className="text-[8px] font-extrabold uppercase tracking-[0.26em] text-[#b87586]">
-                What happens next
-              </p>
-
-              <div className="mt-5 space-y-5">
-                {processSteps.map(
-                  (step) => (
-                    <div
-                      key={step.number}
-                      className="grid grid-cols-[42px_1fr] gap-4"
-                    >
-                      <span className="[font-family:var(--font-display)] text-[20px] font-semibold italic text-[#b87586]">
-                        {step.number}
-                      </span>
-
-                      <div>
-                        <h3 className="text-[12px] font-extrabold text-[#071b33]">
-                          {step.title}
-                        </h3>
-
-                        <p className="mt-2 text-[11px] leading-6 text-[#071b33]/52">
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
-                  ),
-                )}
-              </div>
-            </div>
-          </Reveal>
-
-          {/* FORM */}
-          <Reveal
-            delay={0.08}
-            className="bg-white p-6 shadow-[0_35px_100px_rgba(7,27,51,0.12)] sm:p-9 lg:p-11"
-          >
-            <div className="flex flex-col gap-5 border-b border-[#071b33]/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[8px] font-extrabold uppercase tracking-[0.28em] text-[#b87586]">
-                  Business Enquiry
-                </p>
-
-                <h2 className="mt-4 [font-family:var(--font-display)] text-[39px] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-[49px]">
-                  Tell us how we can help.
-                </h2>
-              </div>
-
-              <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.15em] text-[#071b33]/45">
-                <Lock className="h-4 w-4 text-[#b87586]" />
-
-                Private enquiry
-              </div>
-            </div>
-
-            <form
-              onSubmit={
-                handleSubmit
-              }
-              className="mt-8"
-            >
-              <p className="mb-6 text-[12px] leading-6 text-[#071b33]/60">Start with a few details. This prepares a WhatsApp message for you to review and send. Looking for a job? <a href="/job-seekers" className="font-bold underline underline-offset-4">Use our career opportunities page</a>.</p>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div><FieldLabel htmlFor="name" required>Your name</FieldLabel><input id="name" name="name" type="text" autoComplete="name" required value={formData.name} onChange={handleChange} placeholder="Full name" className={fieldClass} /></div>
-                <div><FieldLabel htmlFor="phone" required>Phone / WhatsApp number</FieldLabel><input id="phone" name="phone" type="tel" autoComplete="tel" required value={formData.phone} onChange={handleChange} placeholder="e.g. 0712 345 678" className={fieldClass} /></div>
-                <div><FieldLabel htmlFor="businessName">Business or project name</FieldLabel><input id="businessName" name="businessName" autoComplete="organization" value={formData.businessName} onChange={handleChange} placeholder="Business name or planned project" className={fieldClass} /></div>
-                <div><FieldLabel htmlFor="service" required>Support required</FieldLabel><select id="service" name="service" required value={formData.service} onChange={handleChange} className={fieldClass}>
-                  <option value="">Select a service</option>
-                  <option>Recruitment and staffing</option><option>Training and staff development</option><option>Business systems and documentation</option><option>Beauty business setup and launch</option><option>Digital growth and visibility</option><option>Management consulting</option><option>Business assessment or audit</option><option>Career or job enquiry</option><option>Partnership or event</option><option>Other</option>
-                </select></div>
-              </div>
-              <div className="mt-5"><FieldLabel htmlFor="message" required>What do you need help with?</FieldLabel><textarea id="message" name="message" required rows={4} value={formData.message} onChange={handleChange} placeholder="Briefly describe your challenge or planned business." className="w-full resize-y border border-[#071b33]/15 bg-[#fbf9f8] px-4 py-4 text-[13px] leading-7 outline-none focus:border-[#b87586] focus:ring-4 focus:ring-[#d9a3af]/20" /></div>
-              <details className="mt-6 border-t border-[#071b33]/10 pt-5">
-                <summary className="cursor-pointer py-2 text-[12px] font-bold text-[#071b33]">Add more details (optional)</summary>
-                <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <div><FieldLabel htmlFor="clientType">You are contacting us as</FieldLabel><select id="clientType" name="clientType" value={formData.clientType} onChange={handleChange} className={fieldClass}><option>Beauty business owner</option><option>Beauty industry investor</option><option>Salon or spa manager</option><option>Beauty professional</option><option>Corporate or training partner</option><option>Other</option></select></div>
-                  <div><FieldLabel htmlFor="location">Business location</FieldLabel><input id="location" name="location" autoComplete="address-level2" value={formData.location} onChange={handleChange} placeholder="Town or area" className={fieldClass} /></div>
-                  <div><FieldLabel htmlFor="email">Email address</FieldLabel><input id="email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="name@example.com" className={fieldClass} /></div>
-                  <div><FieldLabel htmlFor="preferredContact">Preferred response</FieldLabel><select id="preferredContact" name="preferredContact" value={formData.preferredContact} onChange={handleChange} className={fieldClass}><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></div>
-                </div>
-              </details>
-
-              <div className="mt-7 flex flex-col gap-5 border-t border-[#071b33]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-                <p className="flex max-w-[420px] items-start gap-3 text-[10px] leading-5 text-[#071b33]/50">
-                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#b87586]" />
-
-                  Your details are used only to review and respond
-                  to your enquiry.
-                </p>
-
-                <button
-                  type="submit"
-                  className="group inline-flex min-h-[56px] items-center justify-center gap-4 rounded-full bg-[#071b33] px-7 text-[9px] font-extrabold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#b87586]"
-                >
-                  <Send
-                    className="h-4 w-4 text-[#d9a3af]"
-                    strokeWidth={1.8}
-                  />
-
-                  Prepare WhatsApp enquiry
-
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
-                </button>
-              </div>
-
-              {submitted && (
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: 12,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  role="status"
-                  aria-live="polite"
-                  className="mt-6 flex items-start gap-4 border border-[#b87586]/25 bg-[#fbf4f6] p-5"
-                >
-                  <BadgeCheck
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#b87586]"
-                    strokeWidth={1.8}
-                  />
-
-                  <div>
-                    <p className="text-[12px] font-extrabold">
-                      Your enquiry is ready in WhatsApp.
-                    </p>
-
-                    <p className="mt-2 text-[11px] leading-6 text-[#071b33]/55">
-                      Review the prepared message and press send to
-                      deliver it to Salons Assured.
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </form>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* LOCATION */}
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto grid max-w-[1380px] px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:px-10">
-          <Reveal className="relative min-h-[480px] overflow-hidden border border-[#071b33]/10 bg-[#f8f5f3]">
-            <iframe
-              title="Salons Assured Kenya location on Kwaheri Road, Runda"
-              src="https://www.google.com/maps?q=Kwaheri%20Road%20Runda%20Nairobi%20Kenya&output=embed"
-              className="absolute inset-0 h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </Reveal>
-
-          <Reveal
-            delay={0.08}
-            className="relative flex min-h-[480px] flex-col justify-between overflow-hidden bg-[#071b33] p-7 text-white sm:p-10 lg:p-12"
-          >
-            <div className="pointer-events-none absolute -right-48 -top-48 h-[430px] w-[430px] rounded-full border border-white/[0.06]" />
-
-            <div className="relative z-10">
-              <SectionLabel light>
-                Visit Salons Assured
-              </SectionLabel>
-
-              <h2 className="mt-7 [font-family:var(--font-display)] text-[49px] font-semibold leading-[0.91] tracking-[-0.054em] sm:text-[62px]">
-                Find us in
-                <span className="ml-3 font-medium italic text-[#d9a3af]">
-                  Runda.
-                </span>
-              </h2>
-
-              <p className="mt-7 max-w-[430px] text-[14px] leading-8 text-white/62">
-                Consultations and business meetings are best
-                arranged in advance.
-              </p>
-            </div>
-
-            <div className="relative z-10 mt-12 border-t border-white/15 pt-8">
-              <div className="flex items-start gap-4">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#d9a3af]" />
-
-                <div>
-                  <p className="text-[8px] font-extrabold uppercase tracking-[0.25em] text-[#d9a3af]">
-                    Salons Assured Kenya Limited
-                  </p>
-
-                  <p className="mt-3 [font-family:var(--font-display)] text-[31px] font-semibold leading-[1.05]">
-                    Kwaheri Road
-                    <br />
-                    Runda, Nairobi
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-7 flex items-start gap-4">
-                <Clock className="mt-1 h-5 w-5 shrink-0 text-[#d9a3af]" />
-
-                <div>
-                  <p className="text-[8px] font-extrabold uppercase tracking-[0.25em] text-[#d9a3af]">
-                    Business Hours
-                  </p>
-
-                  <p className="mt-3 text-[12px] leading-6 text-white/65">
-                    Monday – Saturday
-                    <br />
-                    8:00 AM – 6:00 PM
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Salons%20Assured%20Kenya%2C%20Kwaheri%20Road%2C%20Runda%2C%20Nairobi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-8 inline-flex h-[52px] items-center justify-center gap-4 rounded-full border border-white/20 px-7 text-[9px] font-extrabold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:border-[#d9a3af] hover:bg-[#d9a3af] hover:text-[#071b33]"
-              >
-                Get directions
-
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </main>
-  );
+ const [step,setStep]=useState(0);
+ const [service,setService]=useState("");
+ const [detail,setDetail]=useState("");
+ const [name,setName]=useState("");
+ const [phone,setPhone]=useState("");
+ const [business,setBusiness]=useState("");
+ const [message,setMessage]=useState("");
+ const [prepared,setPrepared]=useState(false);
+ const [error,setError]=useState("");
+ const heading=useRef<HTMLHeadingElement>(null);
+ const moved=useRef(false);
+ const selected=services.find(s=>s.label===service);
+
+ useEffect(()=>{
+  const requested=new URLSearchParams(window.location.search).get("service");
+  if(requested && services.some(s=>s.label===requested)){setService(requested);setStep(1);}
+ },[]);
+ useEffect(()=>{if(moved.current){heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:"nearest"});}},[step]);
+ function move(next:number){moved.current=true;setStep(next);}
+ function submit(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  const validPhone=normalizedPhone(phone);
+  if(!name.trim()){setError("Please enter your full name.");return;}
+  if(!validPhone){setError("Enter a valid Kenyan number or an international number with its country code.");return;}
+  setError("");
+  const text=["Hello Salons Assured Kenya,","I would like to make a business enquiry.","","Name: "+name.trim(),"Phone: "+validPhone,"Service: "+service,"Requirement: "+detail,business.trim()?"Business: "+business.trim():"",message.trim()?"Additional details: "+message.trim():""].filter(Boolean).join("\n");
+  const url="https://wa.me/254715500268?text="+encodeURIComponent(text);
+  setPrepared(true);
+  window.location.assign(url);
+ }
+ return (
+  <main id="top" data-sak-contact className="bg-[#f8f5f3] text-[#071b33]">
+   <style>{`body:has([data-sak-contact]) #sak-footer-promo { display: none; }`}</style>
+   <section className="mx-auto grid max-w-[1240px] gap-5 px-4 pb-8 pt-5 sm:px-8 sm:pb-12 sm:pt-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-14 lg:gap-y-5">
+    <header className="min-w-0 lg:col-start-1 lg:row-start-1 lg:pt-6">
+     <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#925366]">Contact Salons Assured</p>
+     <h1 className="mt-2 [font-family:var(--font-display)] text-[clamp(34px,5.4vw,66px)] font-semibold leading-[0.98] tracking-[-0.045em]">Let's talk about <span className="italic text-[#925366]">your business.</span></h1>
+     <p className="mt-2 max-w-md text-sm leading-relaxed text-[#071b33]/75 sm:text-base">Tell us what you need in three quick steps. We'll guide you to the right support.</p>
+    </header>
+    <div id="enquiry" className="min-w-0 scroll-mt-28 rounded-2xl border border-[#071b33]/10 bg-white p-4 shadow-[0_12px_50px_rgba(7,27,51,0.07)] sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-8">
+     <div className="flex items-center justify-between text-xs font-bold"><span className="uppercase tracking-[0.13em] text-[#925366]">Business enquiry</span><span>Step {step+1} of 3</span></div>
+     <div className="mt-3 flex gap-1.5" aria-hidden="true">{[0,1,2].map(n=><span key={n} className={"h-1.5 flex-1 rounded-full "+(n<=step?"bg-[#a45c70]":"bg-[#071b33]/10")}/>)}</div>
+     <h2 ref={heading} tabIndex={-1} className="mt-4 scroll-mt-28 [font-family:var(--font-display)] text-[32px] font-semibold leading-none tracking-[-0.035em] outline-none sm:text-[42px]">{step===0?"How can we help?":step===1?"What do you need?":"How can we reach you?"}</h2>
+     <p className="mb-3 mt-2 text-sm leading-relaxed text-[#071b33]/70">{step===0?"Choose a service to get started.":step===1?selected?.title:"Enter your details to prepare your WhatsApp enquiry."}</p>
+     {step===0 && <div className="grid auto-rows-fr grid-cols-1 gap-2 min-[360px]:grid-cols-2">{services.map(s=>{const Icon=s.icon;return <button type="button" key={s.label} className={optionClass+" min-h-[64px] min-[360px]:last:col-span-2"} onClick={()=>{if(service!==s.label)setDetail("");setService(s.label);move(1);}}><Icon size={19} className="shrink-0 text-[#925366]"/><span className="flex-1">{s.title}</span><ChevronRight size={16} className="hidden shrink-0 text-[#925366] sm:block"/></button>;})}</div>}
+     {step===1 && <div className="grid gap-2">{selected?.options.map(o=><button type="button" key={o} className={optionClass} onClick={()=>{setDetail(o);move(2);}}><span className="flex-1">{o}</span><ChevronRight size={17} className="text-[#925366]"/></button>)}</div>}
+     {step===2 && <form onSubmit={submit} className="space-y-3">
+      <div className="rounded-lg bg-[#f8f5f3] px-3 py-2.5 text-sm"><span className="font-semibold">{selected?.title}</span><span className="block text-[#071b33]/70">{detail}</span></div>
+      <label className="block text-sm font-semibold">Full name <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} value={name} onChange={e=>{setName(e.target.value);setError("");}} required autoComplete="name" maxLength={100} placeholder="Your name"/></label>
+      <label className="block text-sm font-semibold">Phone / WhatsApp <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e=>{setPhone(e.target.value);setError("");}} required aria-describedby={error?"enquiry-error":undefined} maxLength={25} placeholder="e.g. 0712 345 678"/></label>
+      <details className="border-t border-[#071b33]/10 pt-2"><summary className="min-h-[44px] cursor-pointer py-3 text-sm font-semibold">Add business details (optional)</summary><div className="space-y-3 pb-2"><label className="block text-sm font-semibold">Business name or location<input className={field+" mt-1.5"} value={business} onChange={e=>setBusiness(e.target.value)} maxLength={150} autoComplete="organization"/></label><label className="block text-sm font-semibold">Anything else?<textarea className={field+" mt-1.5 min-h-[88px]"} rows={3} value={message} onChange={e=>setMessage(e.target.value)} maxLength={1000}/></label></div></details>
+      {error&&<p id="enquiry-error" role="alert" className="rounded-lg bg-[#fbf4f6] px-3 py-2 text-sm font-semibold text-[#8d3248]">{error}</p>}
+      <button className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#071b33] px-4 text-sm font-bold text-white hover:bg-[#193550] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45c70]" type="submit"><MessageCircle size={19}/> Continue to WhatsApp <ArrowRight size={18}/></button>
+      <p className="text-xs leading-relaxed text-[#071b33]/70">Review and send your message in WhatsApp. Nothing is submitted until you send it there.</p>
+      {prepared&&<p role="status" className="text-sm font-semibold">Your message is prepared. Please send it in WhatsApp to complete your enquiry.</p>}
+     </form>}
+     {step>0&&<button type="button" onClick={()=>move(step-1)} className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[#071b33]"><ArrowLeft size={17}/> Back</button>}
+     <div className="mt-4 border-t border-[#071b33]/10 pt-3 text-sm text-[#071b33]/75">Looking for a job? <a href="/job-seekers" className="inline-flex min-h-[44px] items-center font-bold text-[#925366] underline underline-offset-4">Career opportunities</a></div>
+    </div>
+    <aside aria-label="Direct contact details" className="min-w-0 rounded-xl border border-[#071b33]/10 bg-white/60 p-4 lg:col-start-1 lg:row-start-2 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:bg-transparent lg:px-0 lg:pt-5">
+     <p className="text-sm font-bold">Prefer to speak directly?</p>
+     <div className="mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap">
+      <a href="https://wa.me/254715500268" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#071b33] px-4 text-sm font-bold text-white"><MessageCircle size={17}/> WhatsApp</a>
+      <a href="tel:+254715500268" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#071b33]/20 px-4 text-sm font-bold"><Phone size={17}/> Call us</a>
+     </div>
+     <div className="mt-5 space-y-4 border-t border-[#071b33]/10 pt-4 text-sm">
+      <div className="flex items-start gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-[#925366]"/><div className="min-w-0"><p className="font-semibold">Kwaheri Road, Runda, Nairobi</p><p className="mt-1 text-[#071b33]/75">Mon–Sat, 8 AM–6 PM</p><a href="https://www.google.com/maps/search/?api=1&query=Salons%20Assured%20Kenya%2C%20Kwaheri%20Road%2C%20Runda%2C%20Nairobi" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-[#925366] underline underline-offset-4">Get directions <ArrowRight size={15}/></a></div></div>
+      <a href="mailto:salonsassuredkenya@gmail.com" className="flex min-h-[44px] items-center gap-3"><Mail size={18} className="shrink-0 text-[#925366]"/><span className="min-w-0 break-all">salonsassuredkenya@gmail.com</span></a>
+     </div>
+    </aside>
+   </section>
+  </main>
+ );
 }
