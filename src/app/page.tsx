@@ -11,10 +11,10 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <OwnerSupport />
+      <CaseStudies />
       <WhoWeHelp />
       <ServicesPreview />
-      <CaseStudies />
+      <OwnerSupport />
       <RecruitmentSection />
       <InsightsEvents />
       <WhyChooseUs />

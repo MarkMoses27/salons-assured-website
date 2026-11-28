@@ -35,9 +35,11 @@ const premiumEase = [
   1,
 ] as const;
 
+const icons = { UsersRound, BriefcaseBusiness, ClipboardCheck, FileStack } satisfies Record<string, LucideIcon>;
+
 function resolveIcon(
   engagement: string,
-): LucideIcon {
+): keyof typeof icons {
   const normalized =
     engagement.toLowerCase();
 
@@ -45,24 +47,24 @@ function resolveIcon(
     normalized.includes("staff") ||
     normalized.includes("recruit")
   ) {
-    return UsersRound;
+    return "UsersRound";
   }
 
   if (
     normalized.includes("leadership") ||
     normalized.includes("governance")
   ) {
-    return BriefcaseBusiness;
+    return "BriefcaseBusiness";
   }
 
   if (
     normalized.includes("assessment") ||
     normalized.includes("training")
   ) {
-    return ClipboardCheck;
+    return "ClipboardCheck";
   }
 
-  return FileStack;
+  return "FileStack";
 }
 
 export default function CaseStudiesClient({
@@ -86,9 +88,9 @@ export default function CaseStudiesClient({
   const activeCase =
     studies[safeActiveIndex];
 
-  const ActiveIcon = resolveIcon(
+  const ActiveIcon = icons[resolveIcon(
     activeCase.engagement,
-  );
+  )];
 
   return (
     <section
@@ -133,14 +135,14 @@ export default function CaseStudiesClient({
               <span className="h-px w-10 bg-[#d9a3af]" />
 
               <p className="text-[9px] font-extrabold uppercase tracking-[0.32em] text-[#d9a3af]">
-                Selected Engagements
+                Case studies
               </p>
             </div>
 
             <h2 className="mt-7 max-w-[900px] [font-family:var(--font-display)] text-[46px] font-semibold leading-[0.93] tracking-[-0.052em] sm:text-[60px] lg:text-[76px]">
-              Proof should sit beside
-              <span className="ml-3 font-medium italic text-[#d9a3af]">
-                the promise.
+              How we’ve helped{" "}
+              <span className="font-medium italic text-[#d9a3af]">
+                salon owners.
               </span>
             </h2>
           </motion.div>
@@ -166,11 +168,7 @@ export default function CaseStudiesClient({
             className="border-l border-white/[0.14] pl-6 lg:pb-2"
           >
             <p className="text-[14px] leading-8 text-white/55">
-              Selected examples of how
-              Salons Assured approaches
-              people, systems and
-              business-growth challenges
-              within the beauty industry.
+              See how SAK helped salon owners understand staff feedback and improve the way their teams work.
             </p>
 
             <div className="mt-5 flex items-center gap-3">
@@ -214,9 +212,9 @@ export default function CaseStudiesClient({
           >
             {studies.map(
               (study, index) => {
-                const Icon = resolveIcon(
+                const Icon = icons[resolveIcon(
                   study.engagement,
-                );
+                )];
 
                 const isActive =
                   safeActiveIndex === index;
