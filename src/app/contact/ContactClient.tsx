@@ -45,7 +45,7 @@ export default function ContactClient() {
  }
  return (
   <main id="top" className="bg-[#f8f5f3] text-[#071b33]">
-   <section className="mx-auto max-w-[1120px] px-4 pb-8 pt-28 sm:px-8 sm:pb-12 sm:pt-32 lg:grid lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-12">
+   <section className="mx-auto max-w-[1120px] px-4 pb-8 pt-6 sm:px-8 sm:pb-12 sm:pt-10 lg:grid lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-12">
     <div className="mb-5 lg:sticky lg:top-28 lg:mb-0 lg:pt-6">
      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#925366]">Contact Salons Assured</p>
      <h1 className="mt-2 [font-family:var(--font-display)] text-[clamp(36px,6vw,68px)] font-semibold leading-[0.98] tracking-[-0.045em]">Let's talk about <span className="italic text-[#925366]">your business.</span></h1>
@@ -69,7 +69,7 @@ export default function ContactClient() {
      {step===2 && <form onSubmit={submit} className="space-y-3">
       <div className="rounded-lg bg-[#f8f5f3] px-3 py-2.5 text-sm"><span className="font-semibold">{selected?.title}</span><span className="block text-[#071b33]/70">{detail}</span></div>
       <label className="block text-sm font-semibold">Full name <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} value={name} onChange={e=>setName(e.target.value)} required autoComplete="name" maxLength={100} placeholder="Your name"/></label>
-      <label className="block text-sm font-semibold">Phone / WhatsApp <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} required pattern="[+0-9 ()-]{7,25}" maxLength={25} placeholder="e.g. 0712 345 678"/></label>
+      <label className="block text-sm font-semibold">Phone / WhatsApp <span className="text-[#925366]">*</span><input className={field+" mt-1.5"} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} required pattern="[+]?[0-9 ]{7,24}" maxLength={25} placeholder="e.g. 0712 345 678"/></label>
       <details className="border-t border-[#071b33]/10 pt-2"><summary className="min-h-[44px] cursor-pointer py-3 text-sm font-semibold">Add business details (optional)</summary><div className="space-y-3 pb-2"><label className="block text-sm font-semibold">Business name or location<input className={field+" mt-1.5"} value={business} onChange={e=>setBusiness(e.target.value)} maxLength={150} autoComplete="organization"/></label><label className="block text-sm font-semibold">Anything else?<textarea className={field+" mt-1.5 min-h-[88px]"} rows={3} value={message} onChange={e=>setMessage(e.target.value)} maxLength={1000}/></label></div></details>
       <button className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#071b33] px-4 text-sm font-bold text-white hover:bg-[#193550] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a45c70]" type="submit"><MessageCircle size={19}/> Continue to WhatsApp <ArrowRight size={18}/></button>
       <p className="text-xs leading-relaxed text-[#071b33]/70">Review and send your message in WhatsApp. Nothing is submitted until you send it there.</p>
@@ -82,7 +82,7 @@ export default function ContactClient() {
      <p className="flex items-start gap-2"><MapPin size={18} className="shrink-0 text-[#925366]"/> Kwaheri Road, Runda, Nairobi · Mon–Sat, 8 AM–6 PM</p>
      <a href="mailto:salonsassuredkenya@gmail.com" className="flex min-h-[44px] items-center gap-2 break-all"><Mail size={18} className="shrink-0 text-[#925366]"/> salonsassuredkenya@gmail.com</a>
     </div>
-    <a href="https://www.google.com/maps/search/?api=1&query=Salons%20Assured%20Kenya%2C%20Kwaheri%20Road%2C%20Runda%2C%20Nairobi" className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[#925366] underline underline-offset-4 lg:col-start-1 lg:row-start-2">Get directions <ArrowRight size={16}/></a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Salons%20Assured%20Kenya%2C%20Kwaheri%20Road%2C%20Runda%2C%20Nairobi" className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[#925366] underline underline-offset-4 lg:col-start-1 lg:row-start-2 lg:-mt-8">Get directions <ArrowRight size={16}/></a>
    </section>
   </main>
  );
