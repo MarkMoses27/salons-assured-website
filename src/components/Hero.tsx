@@ -33,10 +33,6 @@ export default function Hero() {
               </span>
               <strong>Apply now →</strong>
             </a>
-            <label className="vacancy-control">
-              <input type="checkbox" className="sr-only" aria-label="Pause scrolling job titles" />
-              <span aria-hidden="true" />
-            </label>
           </div>
           <p className="text-sm font-semibold uppercase tracking-[0.1em] text-[#efc5ce]">Beauty business consulting</p>
           <h1 id="home-hero-title" className="mt-5 text-[clamp(2.65rem,5.2vw,5.1rem)] font-medium leading-[1.03] tracking-[-0.04em]" style={{ fontFamily: "var(--font-display), Georgia, serif" }}>
