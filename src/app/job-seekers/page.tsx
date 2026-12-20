@@ -101,7 +101,7 @@ export default function JobSeekersPage() {
   return (
     <main className="min-h-screen bg-[#fbf4f6] px-5 pb-16 pt-36 sm:px-6">
       <section className="mx-auto max-w-5xl">
-        <a href="/business-consultants" className="mb-6 inline-flex rounded-2xl bg-[#efc5ce] px-5 py-3 text-sm font-bold text-[#071b33] hover:bg-white">We’re hiring Business Consultants · Apply now →</a>
+        <a href="/business-consultants" className="mb-6 inline-flex rounded-2xl bg-[#efc5ce] px-5 py-3 text-sm font-bold text-[#071b33] hover:bg-white">We’re hiring consultants, managers & trainers · Apply now →</a>
           <div className="mb-10 text-center">
           <p className="text-[12px] font-extrabold uppercase tracking-[0.28em] text-[#b87586]">
             Salons Assured Kenya Ltd

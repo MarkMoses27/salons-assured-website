@@ -1,9 +1,9 @@
 export const areas = [
-  "Business operations",
-  "Human resources",
-  "Sales & business development",
-  "Marketing & digital marketing",
-  "Client experience & reception",
-  "Professional and technical training",
-  "Finance & performance",
+  "Finance and Accounts Consultants",
+  "Business Operations Managers",
+  "Sales and Business Development Manager",
+  "Marketing and Digital Marketing Consultants",
+  "Luxury Client Experience Trainers",
+  "Business Professional Trainers",
+  "Hair, Beauty and Spa Technical Trainers"
 ];

@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       from: EMAIL_FROM || SMTP_USER,
       to: "salonsassuredkenya@gmail.com",
       replyTo: email,
-      subject: "Business Consultant Application - " + name.replace(/[\r\n]/g, " "),
+      subject: "Application: " + selected.join(", ") + " - " + name.replace(/[\r\n]/g, " "),
       text: [name, email, phone, selected.join(", "), experience].join("\n\n"),
       attachments,
     });
