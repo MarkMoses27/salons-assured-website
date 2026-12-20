@@ -7,13 +7,14 @@ export const metadata = {
 };
 
 const services = [
-  "Help owners keep accurate accounts, plan cash flow and track profitability by service.",
+  "Help owners keep accurate accounts, plan cash flow and track profitability by service. Advise them on tax management.",
   "Manage staff schedules, stock and daily workflows across the business.",
   "Develop partnerships, grow bookings and help teams meet sales targets.",
   "Plan marketing campaigns and measure which channels bring in new and returning clients.",
   "Coach teams on personalised service, from the first enquiry to follow-up after a visit.",
   "Train owners and staff in professional communication, leadership and team management.",
   "Demonstrate practical techniques and coach practitioners in your hair, beauty or spa speciality.",
+  "Advise owners on recruitment, staff onboarding, employee relations and performance reviews.",
 ];
 
 const field = "mt-2 block w-full rounded-xl border border-[#dec4ca] bg-white p-3 font-normal";

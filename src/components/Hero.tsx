@@ -20,7 +20,7 @@ export default function Hero() {
       <div className="relative mx-auto grid min-h-[680px] max-w-[1440px] items-end gap-12 px-6 pb-10 pt-[160px] sm:px-10 sm:pb-12 lg:min-h-[690px] lg:grid-cols-[1.5fr_1fr] lg:gap-6 lg:px-12 lg:pb-10 lg:pt-[180px] xl:px-14">
         <div className="relative z-10 min-w-0 max-w-[800px] lg:-translate-y-10">
           <div className="vacancy-banner">
-            <a href="/business-consultants" aria-label="We’re hiring consultants, managers and trainers. View all seven positions and apply.">
+            <a href="/business-consultants" aria-label="We’re hiring consultants, managers and trainers. View all eight positions and apply.">
               <strong>We’re hiring</strong>
               <span className="vacancy-window" aria-hidden="true">
                 <span className="vacancy-track">

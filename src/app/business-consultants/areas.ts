@@ -5,5 +5,6 @@ export const areas = [
   "Marketing and Digital Marketing Consultants",
   "Luxury Client Experience Trainers",
   "Business Professional Trainers",
-  "Hair, Beauty and Spa Technical Trainers"
+  "Hair, Beauty and Spa Technical Trainers",
+  "Human Resource Consultants"
 ];
