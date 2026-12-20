@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { areas } from "../areas";
+import { areas, roles } from "../areas";
 
 export async function POST(request: Request) {
   const back = (status: string) => Response.redirect(new URL("/business-consultants?status=" + status + "#apply", request.url), 303);
@@ -11,9 +11,18 @@ export async function POST(request: Request) {
     const email = read("email");
     const name = read("name");
     const phone = read("phone");
-    const experience = read("experience");
+    const evidence: string[] = [];
+    for (const title of selected) {
+      const i = areas.indexOf(title);
+      const strength = read("strength-" + i);
+      const example = read("example-" + i);
+      if (!roles[i].skills.some(skill => skill.name === strength) || !example || example.length > 1500) {
+        return back("invalid");
+      }
+      evidence.push([title, "Strongest skill: " + strength, "Example and result: " + example].join("\n"));
+    }
     if (read("website") || !selected.length || !name || name.length > 120 || !phone || phone.length > 32 ||
-        !experience || experience.length > 4000 || email.length > 254 ||
+        email.length > 254 ||
         !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) return back("invalid");
 
     const cv = data.get("cv");
@@ -34,7 +43,7 @@ export async function POST(request: Request) {
       to: "salonsassuredkenya@gmail.com",
       replyTo: email,
       subject: "Application: " + selected.join(", ") + " - " + name.replace(/[\r\n]/g, " "),
-      text: [name, email, phone, selected.join(", "), experience].join("\n\n"),
+      text: [name, email, phone, ...evidence].join("\n\n"),
       attachments,
     });
     return back(result.accepted.length ? "sent" : "error");
