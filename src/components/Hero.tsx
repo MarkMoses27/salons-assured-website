@@ -1,3 +1,4 @@
+import { areas as positions } from "../app/business-consultants/areas";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,8 +18,26 @@ export default function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(7,27,51,.64),rgba(7,27,51,.92)_55%,#071b33)] lg:bg-[linear-gradient(90deg,#071b33_8%,rgba(7,27,51,.98)_18%,rgba(7,27,51,.84)_41%,rgba(7,27,51,.12)_72%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-[19rem] -right-[20rem] hidden size-[40rem] rounded-full border-[46px] border-[#d9a3af] lg:block" />
       <div className="relative mx-auto grid min-h-[680px] max-w-[1440px] items-end gap-12 px-6 pb-10 pt-[160px] sm:px-10 sm:pb-12 lg:min-h-[690px] lg:grid-cols-[1.5fr_1fr] lg:gap-6 lg:px-12 lg:pb-10 lg:pt-[180px] xl:px-14">
-        <div className="relative z-10 max-w-[800px] lg:-translate-y-10">
-          <a href="/business-consultants" className="mb-6 inline-flex rounded-2xl bg-[#efc5ce] px-5 py-3 text-sm font-bold text-[#071b33] hover:bg-white">We’re hiring consultants, managers & trainers · Apply now →</a>
+        <div className="relative z-10 min-w-0 max-w-[800px] lg:-translate-y-10">
+          <div className="vacancy-banner">
+            <a href="/business-consultants" aria-label="We’re hiring consultants, managers and trainers. View all seven positions and apply.">
+              <strong>We’re hiring</strong>
+              <span className="vacancy-window" aria-hidden="true">
+                <span className="vacancy-track">
+                  {[0, 1].map(copy => (
+                    <span key={copy}>
+                      {positions.map(title => <span key={title}>{title}</span>)}
+                    </span>
+                  ))}
+                </span>
+              </span>
+              <strong>Apply now →</strong>
+            </a>
+            <label className="vacancy-control">
+              <input type="checkbox" className="sr-only" aria-label="Pause scrolling job titles" />
+              <span aria-hidden="true" />
+            </label>
+          </div>
           <p className="text-sm font-semibold uppercase tracking-[0.1em] text-[#efc5ce]">Beauty business consulting</p>
           <h1 id="home-hero-title" className="mt-5 text-[clamp(2.65rem,5.2vw,5.1rem)] font-medium leading-[1.03] tracking-[-0.04em]" style={{ fontFamily: "var(--font-display), Georgia, serif" }}>
             Launch your salon. <span className="block text-[#efc5ce]">Grow your business.</span>
