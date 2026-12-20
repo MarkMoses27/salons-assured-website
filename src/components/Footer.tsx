@@ -393,7 +393,7 @@ export default function Footer() {
                   </a>
 
                   <a
-                    href="mailto:salonsassuredkenya@gmail.com"
+                    href="/contact"
                     className="group flex gap-4 py-5"
                   >
                     <Mail
@@ -403,11 +403,11 @@ export default function Footer() {
 
                     <div className="min-w-0">
                       <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-white/55">
-                        Email
+                        Enquiries
                       </p>
 
-                      <p className="mt-2 break-all text-[12px] font-medium leading-6 text-white/80 transition-colors group-hover:text-white">
-                        salonsassuredkenya@gmail.com
+                      <p className="mt-2 break-words text-[12px] font-medium leading-6 text-white/80 transition-colors group-hover:text-white">
+                        Contact our team
                       </p>
                     </div>
                   </a>
